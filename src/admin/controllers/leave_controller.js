@@ -233,6 +233,26 @@ export const adminAddLeave = async (req, res, next) => {
       employeename = emp.employeename;
     }
 
+    // Leave balance check for CL and SL
+    if (leavetype === "Casual Leave" || leavetype === "Sick Leave") {
+      const summary = await calculateLeaveSummary(employeeid);
+      if (leavetype === "Casual Leave") {
+        if (summary.casualLeave.balance < Number(totaldays)) {
+          throw new ApiErrorResponse(
+            `Insufficient Casual Leave balance. Available: ${summary.casualLeave.balance}, Requested: ${totaldays}`,
+            400
+          );
+        }
+      } else if (leavetype === "Sick Leave") {
+        if (summary.sickLeave.balance < Number(totaldays)) {
+          throw new ApiErrorResponse(
+            `Insufficient Sick Leave balance. Available: ${summary.sickLeave.balance}, Requested: ${totaldays}`,
+            400
+          );
+        }
+      }
+    }
+
     const leave = await LeaveModel.create({
       employeeid,
       employeename,
