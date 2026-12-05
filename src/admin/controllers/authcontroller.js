@@ -82,7 +82,7 @@ export const adminLogin = async (req, res, next) => {
       { userid: user.userid, role: user.role },
       current.jwtSecret,
       {
-        expiresIn: "30d",
+        expiresIn: "365d",
       },
     );
 

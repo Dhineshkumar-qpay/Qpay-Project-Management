@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "QPAY Domain and Assignment CRUD",
+    "description": "Authenticated DomainModel and AssignDomainsModel CRUD requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3003"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "employeeToken",
+      "value": ""
+    },
+    {
+      "key": "domainId",
+      "value": ""
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    },
+    {
+      "key": "assignDomainId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your-password\"\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.data && response.data.token) {",
+              "  pm.collectionVariables.set(\"token\", response.data.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"employee@example.com\",\n  \"password\": \"your-password\"\n}"
+        },
+        "url": "{{baseUrl}}/api/employee/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.data && response.data.token) {",
+              "  pm.collectionVariables.set(\"employeeToken\", response.data.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add Domain",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domainname\": \"Example Domain\",\n  \"domainurl\": \"https://example.com\",\n  \"expiredate\": \"2027-12-31\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/add"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.test(\"Domain created\", () => pm.response.to.have.status(201));",
+              "if (response.data) {",
+              "  pm.collectionVariables.set(\"domainId\", response.data);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Domain",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domainid\": \"{{domainId}}\",\n  \"domainname\": \"Updated Example Domain\",\n  \"domainurl\": \"https://updated.example.com\",\n  \"expiredate\": \"2028-12-31\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/update"
+      }
+    },
+    {
+      "name": "Get All Domains",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/domains/list"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.test(\"Domains returned as an array\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(response.data).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Domain",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domainid\": \"{{domainId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/delete"
+      }
+    },
+    {
+      "name": "Add Domain Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domainid\": \"{{domainId}}\",\n  \"employeeid\": \"{{employeeId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/assign/add"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.test(\"Domain assignment created\", () => pm.response.to.have.status(201));",
+              "if (response.data) {",
+              "  pm.collectionVariables.set(\"assignDomainId\", response.data);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Domain Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigndomainid\": \"{{assignDomainId}}\",\n  \"domainid\": \"{{domainId}}\",\n  \"employeeid\": \"{{employeeId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/assign/update"
+      }
+    },
+    {
+      "name": "Update My Domain Assignment Status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employeeToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigndomainid\": \"{{assignDomainId}}\",\n  \"isupdated\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/assign/update-status"
+      }
+    },
+    {
+      "name": "Get My Domains Expiring Within 30 Days",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employeeToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/employee/domains/expiring"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.test(\"Expiring assigned domains returned as an array\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(response.data).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Domain Assignments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/domains/assign/list"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.test(\"Domain assignments returned as an array\", () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(response.data).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Domain Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigndomainid\": \"{{assignDomainId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/domains/assign/delete"
+      }
+    }
+  ]
+}

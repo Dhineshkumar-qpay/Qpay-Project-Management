@@ -17,6 +17,7 @@ import TaskRouter from "../src/admin/routes/task_routes.js";
 import AttendanceRouter from "../src/admin/routes/attendance_routes.js";
 import AdminMeetingRouter from "../src/admin/routes/meeting_routes.js";
 import ProjectTaskRouter from "../src/admin/routes/project_task_routes.js";
+import DomainRouter from "../src/admin/routes/domain_routes.js";
 
 
 /* Employee Routes */
@@ -27,6 +28,7 @@ import EmployeeLeaveRouter from "../src/employee/routes/leave_routes.js";
 import EmployeeTaskRouter from "../src/employee/routes/task_routes.js";
 import EmployeeAttendanceRouter from "../src/employee/routes/attendance_routes.js";
 import EmployeeMeetingRouter from "../src/employee/routes/meeting_routes.js";
+import EmployeeDomainRouter from "../src/employee/routes/domain_routes.js";
 
 
 /* Error Handler */
@@ -57,6 +59,7 @@ app.use("/api", EmployeeLeaveRouter);
 app.use("/api", EmployeeTaskRouter);
 app.use("/api", EmployeeAttendanceRouter);
 app.use("/api", EmployeeMeetingRouter);
+app.use("/api", EmployeeDomainRouter);
 
 app.use("/api", AuthRouter);
 app.use("/api", EmployeeRouter);
@@ -68,6 +71,7 @@ app.use("/api", TaskRouter);
 app.use("/api", AttendanceRouter);
 app.use("/api", AdminMeetingRouter);
 app.use("/api", ProjectTaskRouter);
+app.use("/api", DomainRouter);
 
 /* Error Handler */
 app.use(globalErrorHandler);

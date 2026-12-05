@@ -15,6 +15,18 @@ import { TaskModel } from "../admin/models/task_model.js";
 import { AttendanceModel } from "../admin/models/attendance_model.js";
 import { MeetingModel } from "../admin/models/meeting_model.js";
 import { ProjectTaskModel } from "../admin/models/project_task_model.js";
+import {
+  AssignDomainsModel,
+  DomainModel,
+} from "../admin/models/domain_model.js";
+
+AssignDomainsModel.belongsTo(DomainModel, {
+  foreignKey: "domainid",
+});
+
+AssignDomainsModel.belongsTo(EmployeeModel, {
+  foreignKey: "employeeid",
+});
 
 AssignProjectModel.belongsTo(EmployeeModel, {
   foreignKey: "employeeid",

@@ -36,7 +36,7 @@ export const employeeLogin = async (req, res, next) => {
       { employeeid: user.employeeid, role: userRole },
       current.jwtSecret,
       {
-        expiresIn: "30d",
+        expiresIn: "365d",
       },
     );
     return SuccessResponse(

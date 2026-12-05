@@ -4,7 +4,8 @@
   "type": "module",
   "main": "api/index.js",
   "scripts": {
-    "start": "node api/index.js"
+    "start": "node server.js",
+    "start:serverless": "node api/index.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.0",
@@ -16,6 +17,7 @@
     "multer": "^2.0.2",
     "multer-storage-cloudinary": "^4.0.0",
     "mysql2": "^3.20.0",
+    "node-cron": "^4.6.0",
     "sequelize": "^6.37.8",
     "serverless-http": "^4.0.0"
   },

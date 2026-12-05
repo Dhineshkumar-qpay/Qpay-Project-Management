@@ -56,6 +56,7 @@ export const getProjectTasks = async (req, res, next) => {
         },
         {
           model: ProjectModule,
+          as: "module",
           attributes: ["modulename"],
         },
       ],
@@ -68,7 +69,7 @@ export const getProjectTasks = async (req, res, next) => {
       taskname: task.taskname,
       description: task.description,
       projectname: task.ProjectModel?.projectname || "",
-      modulename: task.ProjectModule?.modulename || "",
+      modulename: task.module?.modulename || "",
       createdAt: task.createdAt,
     }));
 
